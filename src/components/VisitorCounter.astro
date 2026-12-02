@@ -1,12 +1,126 @@
-<section id="visitors" class="section visitor">
-  <div class="visitor-map">
-    <div style="width: 100%">
-      <script
-        is:inline
-        type="text/javascript"
-        id="mapmyvisitors"
-        src="//mapmyvisitors.com/map.js?d=t5IssUAiALyYTmXrkw6p-kEdePC5_ZK0s2vcte4h_BI&cl=ffffff&w=a"
-      ></script>
-    </div>
+<section id="visitors" class="section visitor-card" aria-labelledby="visitors-title">
+  <div class="visitor-description">
+    <h2 id="visitors-title">Visitor Footprints</h2>
+    <p>Recent pageviews by approximate location.</p>
+    <a href="https://mapmyvisitors.com/web/1c2q0" target="_blank" rel="noreferrer">
+      Visitor stats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+  </div>
+  <div
+    class="visitor-widget"
+    data-visitor-source="https://mapmyvisitors.com/map.js?d=t5IssUAiALyYTmXrkw6p-kEdePC5_ZK0s2vcte4h_BI&co=e6f0fb&cl=a8bed8&ct=29415d&w=a"
+  >
+    <p class="visitor-placeholder">See Visitor stats for the map and recent pageviews.</p>
   </div>
 </section>
+
+<script>
+  const widget = document.querySelector<HTMLElement>("[data-visitor-source]");
+  if (widget?.dataset.visitorSource) {
+    const script = document.createElement("script");
+    script.id = "mapmyvisitors";
+    script.src = widget.dataset.visitorSource;
+    widget.append(script);
+  }
+</script>
+
+<style>
+  .visitor-card {
+    display: grid;
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.4fr);
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.85rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--card-radius);
+    background: var(--global-card-bg-color);
+    scroll-margin-top: 4.5rem;
+  }
+
+  .visitor-description {
+    padding: 0.3rem 0.3rem 0.3rem 0.55rem;
+  }
+
+  .visitor-description h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .visitor-description p {
+    color: var(--global-text-color-light);
+    font-size: 0.88rem;
+  }
+
+  .visitor-description a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
+  .visitor-description i {
+    font-size: 0.72em;
+  }
+
+  .visitor-widget {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 145px;
+    aspect-ratio: 2.04;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 9px;
+    background: #e6f0fb;
+  }
+
+  :global(.visitor-widget:has(#mapmyvisitors-widget)) {
+    aspect-ratio: auto;
+  }
+
+  .visitor-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem;
+    color: #29415d;
+    text-align: center;
+  }
+
+  :global(.visitor-widget:has(#mapmyvisitors-widget)) .visitor-placeholder {
+    display: none;
+  }
+
+  .visitor-widget :global(.mapmyvisitors-visitors),
+  .visitor-widget :global(.mapmyvisitors-date) {
+    font-family: "Lato", "Avenir Next", sans-serif !important;
+    text-shadow: none !important;
+  }
+
+  .visitor-widget :global(.mapmyvisitors-visitors) {
+    font-weight: 700;
+  }
+
+  .visitor-widget :global(.jvectormap-zoomin),
+  .visitor-widget :global(.jvectormap-zoomout) {
+    border-radius: 4px !important;
+  }
+
+  @media (max-width: 860px) {
+    .visitor-card {
+      scroll-margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 660px) {
+    .visitor-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.8rem;
+    }
+
+    .visitor-description {
+      padding: 0;
+    }
+  }
+</style>

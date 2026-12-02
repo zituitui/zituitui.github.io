@@ -3,54 +3,88 @@
     "title": "BELM: Bidirectional Explicit Linear Multi-step Sampler for Exact Inversion in Diffusion Models",
     "authors": "Fangyikang Wang, Hubery Yin, Yue-Jiang Dong, Huminhao Zhu, Chao Zhang, Hanbin Zhao, Hui Qian, Chen Li",
     "venue": "NeurIPS",
-    "year": 2024
+    "year": 2024,
+    "figure": "belm.webp",
+    "figureAlt": "Original images and prompt-guided edits produced with O-BELM",
+    "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/520425a5a4c2fb7f7fc345078b188201-Abstract.html",
+    "codeUrl": "https://github.com/zituitui/BELM"
   },
   {
     "title": "GAD-PVI: A General Accelerated Dynamic-Weight Particle-based Variational Inference Framework",
     "authors": "Fangyikang Wang, Huminhao Zhu, Chao Zhang, Hanbin Zhao, Hui Qian",
     "venue": "AAAI",
-    "year": 2024
+    "year": 2024,
+    "figure": "gad-pvi.webp",
+    "figureAlt": "Particle distributions over iterations on Gaussian-process posterior contours",
+    "paperUrl": "https://arxiv.org/abs/2312.16429"
   },
   {
     "title": "Efficiently Access Diffusion Fisher: Within the Outer Product Span Space",
     "authors": "Fangyikang Wang, Hubery Yin, Huminhao Zhu, Shaobin Zhuang, Chao Zhang, Hanbin Zhao, Hui Qian, Chen Li",
     "venue": "ICML",
-    "year": 2025
+    "year": 2025,
+    "figure": "diffusion-fisher.webp",
+    "figureAlt": "Original generated samples compared with VJP and diffusion-Fisher adjoint guidance",
+    "paperUrl": "https://proceedings.mlr.press/v267/wang25ec.html",
+    "codeUrl": "https://github.com/zituitui/DiffusionFisher"
   },
   {
     "title": "Unleashing High-Quality Image Generation in Diffusion Sampling Using Second-Order Levenberg-Marquardt-Langevin",
     "authors": "Fangyikang Wang, Hubery Yin, Huminhao Zhu, Yanlong Tang, Chao Zhang, Hanbin Zhao, Hui Qian, Chen Li",
     "venue": "ICCV",
-    "year": 2025
+    "year": 2025,
+    "figure": "lml.webp",
+    "figureAlt": "Text-to-image examples comparing LML with other diffusion samplers",
+    "paperUrl": "https://openaccess.thecvf.com/content/ICCV2025/html/Wang_Unleashing_High-Quality_Image_Generation_in_Diffusion_Sampling_Using_Second-Order_Levenberg-Marquardt-Langevin_ICCV_2025_paper.html",
+    "codeUrl": "https://github.com/zituitui/LML-diffusion-sampler"
   },
   {
     "title": "Video-GPT via Next Clip Diffusion",
     "authors": "Shaobin Zhuang, Zhipeng Huang, Ying Zhuang, Fangyikang Wang, Canmiao Fu, Binxin Yang, Chong Sun, Chen Li, Yali Wang",
     "venue": "ICLR",
-    "year": 2026
+    "year": 2026,
+    "figure": "video-gpt.webp",
+    "figureAlt": "Frames from two Video-GPT outputs, a portrait sequence and an aerial coastline sequence",
+    "paperUrl": "https://arxiv.org/abs/2505.12489",
+    "codeUrl": "https://github.com/zhuangshaobin/Video-GPT",
+    "projectUrl": "https://zhuangshaobin.github.io/Video-GPT.github.io/"
   },
   {
     "title": "TimeStep Master: Asymmetrical Mixture of Timestep LoRA Experts for Versatile and Efficient Diffusion Models in Vision",
     "authors": "Shaobin Zhuang, Yiwei Guo, Yanbo Ding, Kunchang Li, Xinyuan Chen, Yaohui Wang, Fangyikang Wang, Ying Zhang, Chen Li, Yali Wang",
     "venue": "ICML",
-    "year": 2025
+    "year": 2025,
+    "figure": "timestep-master.webp",
+    "figureAlt": "TimeStep Master diagrams for training LoRA experts and combining them across timestep intervals",
+    "paperUrl": "https://proceedings.mlr.press/v267/zhuang25a.html"
   },
   {
     "title": "Analyzing and Improving Model Collapse in Rectified Flow Models",
     "authors": "Huminhao Zhu, Fangyikang Wang, Tianyu Ding, Qing Qu, Zhihui Zhu",
     "venue": "CPAL",
-    "year": 2026
+    "year": 2026,
+    "figure": "rectified-flow-collapse.webp",
+    "figureAlt": "Reflow training and real-data augmentation compared across successive generations",
+    "paperUrl": "https://arxiv.org/abs/2412.08175"
   },
   {
     "title": "Rethinking the Diffusion Models for Missing Data Imputation: A Gradient Flow Perspective",
     "authors": "Zhichao Chen, Haoxuan Li, Fangyikang Wang, Odin Zhang, Hu Xu, Xiaoyu Jiang, Zhihuan Song, Hao Wang",
     "venue": "NeurIPS",
-    "year": 2024
+    "year": 2024,
+    "figure": "newimp.webp",
+    "figureAlt": "Density plots contrasting the optimal imputation with diffusion-model samples",
+    "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/cb1ba6a42814bf83974ed45ffdb72efa-Abstract-Conference.html",
+    "codeUrl": "https://github.com/JustusvLiebig/NewImp"
   },
   {
     "title": "Wetok: Powerful discrete tokenization for high-fidelity visual reconstruction",
     "authors": "Shaobin Zhuang, Yiwei Guo, Fangyikang Wang, Canmiao Fu, Zhipeng Huang, Zeyue Tian, Ying Zhang, Chen Li, Yali Wang",
     "venue": "ICLR",
-    "year": 2026
+    "year": 2026,
+    "figure": "wetok.webp",
+    "figureAlt": "Ground-truth images alongside reconstructions from SD-VAE, SDXL-VAE, and WeTok",
+    "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0b2a58f2b5943b9c356f10db32073275-Abstract-Conference.html",
+    "codeUrl": "https://github.com/zhuangshaobin/WeTok"
   }
 ]

@@ -1,18 +1,121 @@
 ---
+import TravelMapStage from "./TravelMapStage.astro";
+import regions from "../data/travel-destinations.json";
+
 const { items = [] } = Astro.props;
+const destinationCount = regions.reduce((count, { places }) => count + places.length, 0);
+const geography = import.meta.env.BASE_URL.replace(/\/$/, "") + "/maps/travel-geography.json";
 ---
 
 <section id="miscellaneous" class="section miscellaneous">
-  <h2>✈️Miscellaneous</h2>
+  <h2>Miscellaneous</h2>
   <div class="misc-content">
     <ul class="misc-list">
       {
         items.map((item) => <li class="misc-item">{item}</li>)
       }
     </ul>
-    <figure class="misc-figure">
-      <img class="misc-image" src="/images/footpin.png" alt="Footprint map" loading="lazy" />
-      <figcaption class="misc-caption">my footprint map</figcaption>
+    <figure class="misc-figure" data-home-travel data-geography={geography}>
+      <div id="carbon-globe" class="travel-scene home-globe" data-map-card="carbon-globe" data-globe>
+        <TravelMapStage label="Travel footprint globe" />
+        <span class="globe-selection" data-map-selection aria-live="polite"></span>
+        <div class="globe-buttons globe-zoom" role="group" aria-label="Zoom globe">
+          <button type="button" data-map-zoom="1" aria-label="Zoom in">+</button>
+          <button type="button" data-map-zoom="-1" aria-label="Zoom out">−</button>
+        </div>
+        <div class="globe-buttons globe-rotate" role="group" aria-label="Rotate globe">
+          <button type="button" data-map-turn="-40" aria-label="Rotate left">←</button>
+          <button type="button" data-map-turn="40" aria-label="Rotate right">→</button>
+        </div>
+        <p class="globe-error" data-map-error role="status" hidden>Map unavailable.</p>
+      </div>
+      <figcaption class="misc-caption">Travel footprint · {destinationCount} places visited</figcaption>
     </figure>
   </div>
 </section>
+
+<script>
+  const globe = document.querySelector<HTMLElement>("[data-home-travel]");
+  if (globe) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+      observer.disconnect();
+      void import("../scripts/travel-maps.js").then(({ mountTravelMaps }) => {
+        mountTravelMaps(globe);
+      }).catch(() => {
+        const error = globe.querySelector<HTMLElement>("[data-map-error]");
+        if (error) error.hidden = false;
+      });
+    }, { rootMargin: "180px" });
+    observer.observe(globe);
+  }
+</script>
+
+<style>
+  .home-globe {
+    position: relative;
+  }
+
+  .globe-buttons {
+    position: absolute;
+    right: .55rem;
+    display: flex;
+    gap: .25rem;
+  }
+
+  .globe-zoom {
+    top: .55rem;
+    flex-direction: column;
+  }
+
+  .globe-rotate {
+    bottom: .55rem;
+  }
+
+  .globe-buttons button {
+    display: grid;
+    min-width: 34px;
+    min-height: 34px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #c891545e;
+    border-radius: 3px;
+    background: #201b17d9;
+    color: #f5ce97;
+    font: 500 1rem/1 var(--label-font);
+    cursor: pointer;
+  }
+
+  .globe-buttons button:not(:disabled):hover,
+  .globe-buttons button:focus-visible {
+    border-color: #f5ce97;
+    background: #3b2b1c;
+  }
+
+  .globe-buttons button:disabled {
+    opacity: .5;
+    cursor: default;
+  }
+
+  .globe-selection:not(:empty) {
+    position: absolute;
+    bottom: .55rem;
+    left: .55rem;
+    max-width: calc(100% - 94px);
+    padding: .25rem .42rem;
+    border-radius: 3px;
+    background: #201b17e8;
+    color: #f5ce97;
+    font: 500 .7rem/1.3 var(--label-font);
+    pointer-events: none;
+  }
+
+  .globe-error:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #f5ce97;
+    pointer-events: none;
+  }
+</style>

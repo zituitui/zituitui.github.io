@@ -6,3 +6,6 @@ dist
 .swift-cache
 .tmp_ql
 cv.pdf
+
+# Local visitor analytics data
+visitor-analytics/.wrangler/

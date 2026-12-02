@@ -1,0 +1,11 @@
+---
+import "../styles/travel-map.css";
+
+const { surface = "main", label } = Astro.props;
+---
+
+<div class="travel-stage" data-surface={surface} role="group" aria-label={label}>
+  <canvas class="travel-base" data-base aria-hidden="true"></canvas>
+  <canvas class="travel-areas" data-areas aria-hidden="true"></canvas>
+  <span class="travel-tooltip" data-map-tooltip hidden></span>
+</div>

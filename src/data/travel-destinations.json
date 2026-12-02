@@ -1,0 +1,270 @@
+[
+  {
+    "id": "america",
+    "name": "North America",
+    "center": [
+      -99,
+      39
+    ],
+    "span": 79,
+    "places": [
+      {
+        "code": "US",
+        "name": "United States",
+        "position": [
+          -97.48,
+          39.54
+        ]
+      }
+    ]
+  },
+  {
+    "id": "europe",
+    "name": "Europe",
+    "center": [
+      16.5,
+      45
+    ],
+    "span": 31,
+    "places": [
+      {
+        "code": "AL",
+        "name": "Albania",
+        "position": [
+          20.11,
+          40.65
+        ]
+      },
+      {
+        "code": "AT",
+        "name": "Austria",
+        "position": [
+          14.13,
+          47.52
+        ]
+      },
+      {
+        "code": "BA",
+        "name": "Bosnia and Herzegovina",
+        "position": [
+          18.07,
+          44.09
+        ]
+      },
+      {
+        "code": "DE",
+        "name": "Germany",
+        "position": [
+          9.68,
+          50.96
+        ]
+      },
+      {
+        "code": "GR",
+        "name": "Greece",
+        "position": [
+          21.73,
+          39.49
+        ]
+      },
+      {
+        "code": "IT",
+        "name": "Italy",
+        "position": [
+          11.08,
+          44.73
+        ]
+      },
+      {
+        "code": "ME",
+        "name": "Montenegro",
+        "position": [
+          19.14,
+          42.8
+        ]
+      },
+      {
+        "code": "RS",
+        "name": "Serbia",
+        "position": [
+          20.79,
+          44.19
+        ]
+      }
+    ]
+  },
+  {
+    "id": "west",
+    "name": "Western Asia & Egypt",
+    "center": [
+      43,
+      32
+    ],
+    "span": 52,
+    "places": [
+      {
+        "code": "AM",
+        "name": "Armenia",
+        "position": [
+          44.8,
+          40.46
+        ]
+      },
+      {
+        "code": "AZ",
+        "name": "Azerbaijan",
+        "position": [
+          47.21,
+          40.4
+        ]
+      },
+      {
+        "code": "BH",
+        "name": "Bahrain",
+        "position": [
+          50.55,
+          26.06
+        ]
+      },
+      {
+        "code": "EG",
+        "name": "Egypt",
+        "position": [
+          29.45,
+          26.19
+        ]
+      },
+      {
+        "code": "GE",
+        "name": "Georgia",
+        "position": [
+          43.74,
+          41.87
+        ]
+      },
+      {
+        "code": "JO",
+        "name": "Jordan",
+        "position": [
+          36.38,
+          30.81
+        ]
+      },
+      {
+        "code": "OM",
+        "name": "Oman",
+        "position": [
+          57.34,
+          22.12
+        ]
+      },
+      {
+        "code": "QA",
+        "name": "Qatar",
+        "position": [
+          51.14,
+          25.24
+        ]
+      },
+      {
+        "code": "SA",
+        "name": "Saudi Arabia",
+        "position": [
+          44.7,
+          23.81
+        ]
+      },
+      {
+        "code": "TR",
+        "name": "Türkiye",
+        "position": [
+          34.51,
+          39.35
+        ]
+      },
+      {
+        "code": "AE",
+        "name": "United Arab Emirates",
+        "position": [
+          54.55,
+          23.47
+        ]
+      }
+    ]
+  },
+  {
+    "id": "east",
+    "name": "East, South & Southeast Asia",
+    "center": [
+      106,
+      22
+    ],
+    "span": 89,
+    "places": [
+      {
+        "code": "CN",
+        "name": "China",
+        "position": [
+          106.34,
+          32.5
+        ]
+      },
+      {
+        "code": "JP",
+        "name": "Japan",
+        "position": [
+          138.44,
+          36.14
+        ]
+      },
+      {
+        "code": "MY",
+        "name": "Malaysia",
+        "position": [
+          113.84,
+          2.53
+        ]
+      },
+      {
+        "code": "MV",
+        "name": "Maldives",
+        "position": [
+          73.51,
+          4.17
+        ]
+      },
+      {
+        "code": "PH",
+        "name": "Philippines",
+        "position": [
+          122.47,
+          11.2
+        ]
+      },
+      {
+        "code": "KR",
+        "name": "South Korea",
+        "position": [
+          128.13,
+          36.38
+        ]
+      },
+      {
+        "code": "TH",
+        "name": "Thailand",
+        "position": [
+          101.07,
+          15.46
+        ]
+      },
+      {
+        "code": "VN",
+        "name": "Vietnam",
+        "position": [
+          105.39,
+          21.72
+        ]
+      }
+    ]
+  }
+]

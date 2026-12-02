@@ -1,0 +1,262 @@
+.travel-review {
+  --line: color-mix(in srgb, var(--global-text-color) 16%, transparent);
+  --muted: var(--global-text-color-light);
+  padding-top: clamp(1rem, 3vw, 2.3rem);
+}
+
+.travel-header { margin-bottom: 1.25rem; }
+
+.travel-back,
+.travel-nav a,
+.travel-total,
+.travel-choose,
+.travel-footer {
+  font: 500 .75rem/1.4 var(--label-font);
+}
+
+.travel-back,
+.travel-nav a,
+.travel-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.travel-back:hover,
+.travel-nav a:hover,
+.travel-footer a:hover { color: var(--global-theme-color); }
+
+.travel-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+  margin: clamp(1rem, 3.9vw, 2.1rem) 0 1.05rem;
+}
+
+.travel-title h1 {
+  margin: 0;
+  font: 700 clamp(2.6rem, 6vw, 5.15rem)/.96 var(--heading-font);
+  letter-spacing: -.07em;
+}
+
+.travel-total { margin: 0; color: var(--global-theme-color); }
+.travel-total strong { font-size: 1.2em; }
+
+.travel-nav,
+.travel-regions,
+.travel-rotate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.travel-nav a,
+.travel-review button,
+.travel-choose select {
+  min-height: 33px;
+  padding: .33rem .57rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--global-card-bg-color);
+}
+
+.travel-nav a { display: inline-flex; align-items: center; }
+
+.travel-review :is(button, select, a):focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+.travel-review button {
+  color: var(--global-text-color);
+  font: 500 .7rem/1.2 var(--label-font);
+  cursor: pointer;
+}
+
+.travel-review button:hover,
+.travel-review button[aria-pressed="true"] {
+  border-color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 9%, var(--global-card-bg-color));
+  color: var(--global-theme-color);
+}
+
+.travel-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.travel-card {
+  --ocean: #f3ecdf;
+  --land: #d7cebb;
+  --coast: #c5b596;
+  --grid: #96764b25;
+  --area: #d89539;
+  --edge: #8e5326;
+  --active: #f8ba5e;
+  --active-edge: #633715;
+  --halo: transparent;
+  --relief-filter: none;
+  --relief-opacity: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+  padding: clamp(.75rem, 1.8vw, 1.12rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--global-card-bg-color);
+}
+
+:root[data-theme="dark"] .travel-card {
+  --ocean: #2d2820;
+  --land: #685b48;
+  --coast: #89765a;
+  --grid: #d7b18029;
+  --area: #c68640;
+  --edge: #edb976;
+  --active: #eeb46d;
+  --active-edge: #fff1c9;
+}
+
+.travel-wide { grid-column: 1 / -1; }
+.travel-card-heading { margin-bottom: .7rem; }
+
+.travel-card-heading h2 {
+  margin: 0;
+  color: var(--global-text-color);
+  font: 700 clamp(1.28rem, 2.65vw, 2.1rem)/1.1 var(--heading-font);
+  letter-spacing: -.047em;
+}
+
+.travel-card-heading p {
+  margin: .16rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.travel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: .65rem;
+}
+
+.travel-choose {
+  display: grid;
+  gap: .24rem;
+  max-width: 100%;
+  color: var(--muted);
+}
+
+.travel-choose select {
+  max-width: 100%;
+  color: var(--global-text-color);
+  font: inherit;
+}
+
+.travel-regions { margin-top: .55rem; }
+.travel-rotate button { min-width: 36px; font-size: 1rem; }
+
+.travel-wide .travel-stage { aspect-ratio: 2.5; }
+
+#terrain-atlas .travel-stage,
+#nightfall .travel-stage {
+  aspect-ratio: 2.23;
+}
+
+.travel-error[hidden] { display: none; }
+
+.travel-card:is(#terrain-atlas, #regional-relief, #terrain-focus) {
+  --ocean: #adc6cb;
+  --land: #aab18d;
+  --coast: #7d9390;
+  --grid: #e7f9fa40;
+  --area: #df854999;
+  --edge: #733c24;
+  --active: #ffc76bcf;
+  --active-edge: #682d19;
+}
+
+#regional-relief {
+  --area: #db664e97;
+  --edge: #813621;
+}
+
+#earth-globe {
+  --ocean: #16232b;
+  --land: #8da88a;
+  --coast: #a9bec1;
+  --grid: #def6ff28;
+  --area: #ffa45cae;
+  --edge: #ffe8b7;
+  --active: #ffd178d6;
+  --active-edge: #fff9da;
+  --globe-light: #c5dfe2;
+  --globe-edge: #6c98af;
+}
+
+#earth-globe .travel-scene {
+  background: radial-gradient(ellipse at 46% 38%, #3a5862, #17232b 65%, #121b22);
+}
+
+#nightfall {
+  --ocean: #172124;
+  --land: #454e4a;
+  --coast: #778578;
+  --grid: #a9bbac28;
+  --area: #d39c4c60;
+  --edge: #ffd088;
+  --active: #fbc16eaa;
+  --active-edge: #fff1c9;
+  --halo: #ffc0649c;
+  --relief-filter: grayscale(1) invert(1) brightness(.54) sepia(.22) hue-rotate(118deg);
+  --relief-opacity: .78;
+}
+
+#twin-hemispheres {
+  --ocean: #e4e9e2;
+  --land: #789886;
+  --coast: #668677;
+  --grid: #42716335;
+  --area: #df925a;
+  --edge: #7d4829;
+  --active: #ffd292;
+  --active-edge: #6a3d21;
+  --globe-light: #f8fbf0;
+  --globe-edge: #a2bcad;
+}
+
+.travel-twin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.travel-twin .travel-stage { aspect-ratio: 1; }
+.travel-twin .travel-stage + .travel-stage { border-left: 1px solid #607b6830; }
+
+.travel-focus { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); }
+.travel-focus .travel-stage { aspect-ratio: 1.02; }
+.travel-focus [data-surface="overview"] {
+  --ocean: #ede5d7;
+  --land: #c7baa3;
+  --coast: #ad9e82;
+  --grid: #ad94682b;
+  --area: #b37c4157;
+  --edge: #9d692f;
+  --active: #edab56;
+  --active-edge: #8d4822;
+  aspect-ratio: auto;
+  border-left: 1px solid #7d939055;
+  background: var(--ocean);
+}
+
+.travel-footer { padding-top: 1rem; text-align: right; }
+.travel-error { margin: .55rem 0 0; }
+
+@media (max-width: 760px) {
+  .travel-gallery { grid-template-columns: minmax(0, 1fr); }
+  .travel-wide { grid-column: auto; }
+  .travel-wide .travel-stage { aspect-ratio: 1.82; }
+}

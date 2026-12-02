@@ -29,14 +29,8 @@ const { title = "Academic Homepage" } = Astro.props;
           const stored = localStorage.getItem(key);
           if (stored === "light" || stored === "dark") {
             theme = stored;
-          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            theme = "dark";
           }
-        } catch {
-          if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            theme = "dark";
-          }
-        }
+        } catch {}
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
       })();

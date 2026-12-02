@@ -1,0 +1,11 @@
+name = "zituitui-visitor-analytics"
+main = "worker.mjs"
+compatibility_date = "2026-12-02"
+
+[vars]
+SITE_ORIGIN = "https://zituitui.github.io"
+
+[[d1_databases]]
+binding = "VISITORS"
+database_name = "zituitui-visitor-analytics"
+database_id = "00000000-0000-0000-0000-000000000000"

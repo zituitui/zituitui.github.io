@@ -1,0 +1,488 @@
+{
+  "source": "https://mapmyvisitors.com/web/1c2q0",
+  "since": "2026-02-21",
+  "snapshotAt": "2026-12-02T08:28:51Z",
+  "pageviews": 538,
+  "unassignedPageviews": 109,
+  "byRegion": {
+    "AE": 3,
+    "AR": 1,
+    "AT": 1,
+    "AU": 96,
+    "BD": 1,
+    "CA": 3,
+    "CH": 1,
+    "CN": 1,
+    "CO": 1,
+    "DE": 4,
+    "ES": 4,
+    "FR": 6,
+    "GB": 13,
+    "HK": 21,
+    "HU": 1,
+    "IE": 2,
+    "IL": 1,
+    "IN": 2,
+    "IR": 1,
+    "JP": 3,
+    "KR": 5,
+    "MX": 1,
+    "NG": 1,
+    "NZ": 1,
+    "RO": 1,
+    "RU": 26,
+    "SG": 23,
+    "TW": 4,
+    "US": 199,
+    "UY": 1,
+    "VN": 1
+  },
+  "cities": [
+    {
+      "label": "Abu Dhabi, United Arab Emirates",
+      "latitude": 24.46,
+      "longitude": 54.36,
+      "pageviews": 1
+    },
+    {
+      "label": "Amriswil, Switzerland",
+      "latitude": 47.55,
+      "longitude": 9.3,
+      "pageviews": 1
+    },
+    {
+      "label": "Arlington, United States",
+      "latitude": 38.87,
+      "longitude": -77.12,
+      "pageviews": 2
+    },
+    {
+      "label": "Ashburn, United States",
+      "latitude": 39.05,
+      "longitude": -77.47,
+      "pageviews": 3
+    },
+    {
+      "label": "Ashfield, Australia",
+      "latitude": -33.89,
+      "longitude": 151.13,
+      "pageviews": 1
+    },
+    {
+      "label": "Atlanta, United States",
+      "latitude": 33.82,
+      "longitude": -84.35,
+      "pageviews": 1
+    },
+    {
+      "label": "Auburn, United States",
+      "latitude": 47.31,
+      "longitude": -122.26,
+      "pageviews": 1
+    },
+    {
+      "label": "Auckland, New Zealand",
+      "latitude": -36.85,
+      "longitude": 174.77,
+      "pageviews": 1
+    },
+    {
+      "label": "Balbriggan, Ireland",
+      "latitude": 53.61,
+      "longitude": -6.18,
+      "pageviews": 1
+    },
+    {
+      "label": "Bogot\u00e1, Colombia",
+      "latitude": 4.65,
+      "longitude": -74.06,
+      "pageviews": 1
+    },
+    {
+      "label": "Brookfield, United States",
+      "latitude": 41.82,
+      "longitude": -87.85,
+      "pageviews": 1
+    },
+    {
+      "label": "Budapest, Hungary",
+      "latitude": 47.5,
+      "longitude": 19.04,
+      "pageviews": 1
+    },
+    {
+      "label": "Calgary, Canada",
+      "latitude": 51.1,
+      "longitude": -114.11,
+      "pageviews": 2
+    },
+    {
+      "label": "Central, Hong Kong",
+      "latitude": 22.28,
+      "longitude": 114.15,
+      "pageviews": 5
+    },
+    {
+      "label": "Chicago, United States",
+      "latitude": 41.8,
+      "longitude": -87.6,
+      "pageviews": 1
+    },
+    {
+      "label": "Clemson, United States",
+      "latitude": 34.68,
+      "longitude": -82.82,
+      "pageviews": 1
+    },
+    {
+      "label": "Council Bluffs, United States",
+      "latitude": 41.26,
+      "longitude": -95.86,
+      "pageviews": 19
+    },
+    {
+      "label": "Denver, United States",
+      "latitude": 39.74,
+      "longitude": -105.03,
+      "pageviews": 1
+    },
+    {
+      "label": "Four Oaks, United States",
+      "latitude": 35.4,
+      "longitude": -78.42,
+      "pageviews": 35
+    },
+    {
+      "label": "Fresnes, France",
+      "latitude": 48.76,
+      "longitude": 2.32,
+      "pageviews": 1
+    },
+    {
+      "label": "F\u00fcssen, Germany",
+      "latitude": 47.57,
+      "longitude": 10.71,
+      "pageviews": 2
+    },
+    {
+      "label": "Guanajuato City, Mexico",
+      "latitude": 21.06,
+      "longitude": -101.39,
+      "pageviews": 1
+    },
+    {
+      "label": "Guymon, United States",
+      "latitude": 36.7,
+      "longitude": -101.48,
+      "pageviews": 1
+    },
+    {
+      "label": "Houston, United States",
+      "latitude": 29.77,
+      "longitude": -95.36,
+      "pageviews": 1
+    },
+    {
+      "label": "Ivanteyevka, Russia",
+      "latitude": 55.97,
+      "longitude": 37.93,
+      "pageviews": 21
+    },
+    {
+      "label": "Jalandhar, India",
+      "latitude": 31.33,
+      "longitude": 75.58,
+      "pageviews": 2
+    },
+    {
+      "label": "Kalamazoo, United States",
+      "latitude": 42.28,
+      "longitude": -85.69,
+      "pageviews": 1
+    },
+    {
+      "label": "Lagos, Nigeria",
+      "latitude": 6.45,
+      "longitude": 3.39,
+      "pageviews": 1
+    },
+    {
+      "label": "London, United Kingdom",
+      "latitude": 51.52,
+      "longitude": -0.16,
+      "pageviews": 2
+    },
+    {
+      "label": "Los Angeles, United States",
+      "latitude": 34.05,
+      "longitude": -118.24,
+      "pageviews": 1
+    },
+    {
+      "label": "Lowell, United States",
+      "latitude": 42.63,
+      "longitude": -71.33,
+      "pageviews": 2
+    },
+    {
+      "label": "Lyon, France",
+      "latitude": 45.75,
+      "longitude": 4.85,
+      "pageviews": 1
+    },
+    {
+      "label": "Madrid, Spain",
+      "latitude": 40.42,
+      "longitude": -3.68,
+      "pageviews": 2
+    },
+    {
+      "label": "Montevideo, Uruguay",
+      "latitude": -34.86,
+      "longitude": -56.17,
+      "pageviews": 1
+    },
+    {
+      "label": "Moscow, Russia",
+      "latitude": 55.75,
+      "longitude": 37.62,
+      "pageviews": 2
+    },
+    {
+      "label": "Osaka, Japan",
+      "latitude": 34.71,
+      "longitude": 135.54,
+      "pageviews": 2
+    },
+    {
+      "label": "Palaiseau, France",
+      "latitude": 48.71,
+      "longitude": 2.25,
+      "pageviews": 1
+    },
+    {
+      "label": "Phoenix, United States",
+      "latitude": 33.44,
+      "longitude": -112.04,
+      "pageviews": 1
+    },
+    {
+      "label": "Phu Tho, Vietnam",
+      "latitude": 21.4,
+      "longitude": 105.23,
+      "pageviews": 1
+    },
+    {
+      "label": "Pittsburgh, United States",
+      "latitude": 40.44,
+      "longitude": -79.96,
+      "pageviews": 1
+    },
+    {
+      "label": "Redmond, United States",
+      "latitude": 47.67,
+      "longitude": -122.13,
+      "pageviews": 2
+    },
+    {
+      "label": "Rosebery, Australia",
+      "latitude": -33.92,
+      "longitude": 151.2,
+      "pageviews": 3
+    },
+    {
+      "label": "Roseworthy, Australia",
+      "latitude": -34.53,
+      "longitude": 138.75,
+      "pageviews": 1
+    },
+    {
+      "label": "San Francisco, United States",
+      "latitude": 37.75,
+      "longitude": -122.41,
+      "pageviews": 1
+    },
+    {
+      "label": "San Jose, United States",
+      "latitude": 37.32,
+      "longitude": -121.91,
+      "pageviews": 3
+    },
+    {
+      "label": "San Roque, Spain",
+      "latitude": 36.21,
+      "longitude": -5.38,
+      "pageviews": 1
+    },
+    {
+      "label": "Santa Clara, United States",
+      "latitude": 37.35,
+      "longitude": -121.95,
+      "pageviews": 1
+    },
+    {
+      "label": "Singapore, Singapore",
+      "latitude": 1.35,
+      "longitude": 103.89,
+      "pageviews": 12
+    },
+    {
+      "label": "Stanford, United States",
+      "latitude": 37.42,
+      "longitude": -122.16,
+      "pageviews": 1
+    },
+    {
+      "label": "Syracuse, United States",
+      "latitude": 43.04,
+      "longitude": -76.13,
+      "pageviews": 3
+    },
+    {
+      "label": "Taichung, Taiwan",
+      "latitude": 24.15,
+      "longitude": 120.68,
+      "pageviews": 4
+    },
+    {
+      "label": "Tehran, Iran",
+      "latitude": 35.73,
+      "longitude": 51.33,
+      "pageviews": 1
+    },
+    {
+      "label": "The Bronx, United States",
+      "latitude": 40.89,
+      "longitude": -73.84,
+      "pageviews": 1
+    },
+    {
+      "label": "Tokyo, Japan",
+      "latitude": 35.68,
+      "longitude": 139.76,
+      "pageviews": 1
+    },
+    {
+      "label": "Valcea, Romania",
+      "latitude": 45.1,
+      "longitude": 24.37,
+      "pageviews": 1
+    },
+    {
+      "label": "Weinheim, Germany",
+      "latitude": 49.54,
+      "longitude": 8.67,
+      "pageviews": 1
+    },
+    {
+      "label": "Yaqum, Israel",
+      "latitude": 32.25,
+      "longitude": 34.84,
+      "pageviews": 1
+    }
+  ],
+  "countryPoints": [
+    {
+      "label": "Argentina",
+      "latitude": -34.6,
+      "longitude": -58.38,
+      "pageviews": 1
+    },
+    {
+      "label": "Australia",
+      "latitude": -33.49,
+      "longitude": 143.21,
+      "pageviews": 91
+    },
+    {
+      "label": "Austria",
+      "latitude": 48.2,
+      "longitude": 16.37,
+      "pageviews": 1
+    },
+    {
+      "label": "Bangladesh",
+      "latitude": 23.7,
+      "longitude": 90.37,
+      "pageviews": 1
+    },
+    {
+      "label": "Canada",
+      "latitude": 43.63,
+      "longitude": -79.37,
+      "pageviews": 1
+    },
+    {
+      "label": "China",
+      "latitude": 34.77,
+      "longitude": 113.73,
+      "pageviews": 1
+    },
+    {
+      "label": "France",
+      "latitude": 48.86,
+      "longitude": 2.34,
+      "pageviews": 3
+    },
+    {
+      "label": "Germany",
+      "latitude": 48.53,
+      "longitude": 9.05,
+      "pageviews": 1
+    },
+    {
+      "label": "Hong Kong",
+      "latitude": 22.25,
+      "longitude": 114.17,
+      "pageviews": 16
+    },
+    {
+      "label": "Ireland",
+      "latitude": 53.0,
+      "longitude": -8.0,
+      "pageviews": 1
+    },
+    {
+      "label": "Russia",
+      "latitude": 55.74,
+      "longitude": 37.61,
+      "pageviews": 3
+    },
+    {
+      "label": "Singapore",
+      "latitude": 1.37,
+      "longitude": 103.8,
+      "pageviews": 11
+    },
+    {
+      "label": "South Korea",
+      "latitude": 37.51,
+      "longitude": 126.97,
+      "pageviews": 5
+    },
+    {
+      "label": "Spain",
+      "latitude": 40.42,
+      "longitude": -3.68,
+      "pageviews": 1
+    },
+    {
+      "label": "United Arab Emirates",
+      "latitude": 24.0,
+      "longitude": 54.0,
+      "pageviews": 2
+    },
+    {
+      "label": "United Kingdom",
+      "latitude": 51.5,
+      "longitude": -0.12,
+      "pageviews": 11
+    },
+    {
+      "label": "United States",
+      "latitude": 37.75,
+      "longitude": -97.82,
+      "pageviews": 114
+    }
+  ]
+}

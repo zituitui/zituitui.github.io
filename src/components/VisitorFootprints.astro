@@ -1,0 +1,532 @@
+---
+import history from "../data/visitor-history.json";
+
+const mapUrl = import.meta.env.BASE_URL.replace(/\/$/, "") + "/maps/visitor-world.json";
+const api = import.meta.env.PUBLIC_VISITOR_API_URL;
+const legacyTracker = "https://mapmyvisitors.com/map.png?d=t5IssUAiALyYTmXrkw6p-kEdePC5_ZK0s2vcte4h_BI";
+const formatCount = new Intl.NumberFormat("en-US");
+const points = [...history.cities, ...(history.countryPoints ?? [])];
+---
+
+<section
+  id="visitors"
+  class="section footprints"
+  aria-labelledby="visitors-title"
+  data-visitor-map
+  data-api={api}
+  data-legacy-tracker={api ? undefined : legacyTracker}
+  data-site-origin={Astro.site?.origin}
+  data-map={mapUrl}
+  data-points={JSON.stringify(points)}
+  data-historical-views={history.pageviews}
+>
+  <div class="footprints-heading">
+    <h2 id="visitors-title">Visitor Footprints</h2>
+    <p class="view-count">
+      <strong data-total-views>{formatCount.format(history.pageviews)}</strong> total views
+    </p>
+  </div>
+  <div class="visitor-map" data-map-frame>
+    <svg viewBox="0 0 960 384" aria-hidden="true" data-world-map></svg>
+    <div class="city-layer" aria-label="Visitor locations" role="group" data-city-layer></div>
+    <p class="map-status" data-map-status>Loading map…</p>
+    <div class="map-controls" data-map-controls hidden>
+      <button type="button" aria-label="Zoom in" data-zoom="in">+</button>
+      <button type="button" aria-label="Zoom out" data-zoom="out" disabled>−</button>
+    </div>
+    <div class="city-tooltip" role="tooltip" data-city-tooltip hidden>
+      <span data-city-name></span>
+      <span class="city-views" data-city-views></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface MapPoint {
+    label: string;
+    latitude: number;
+    longitude: number;
+    pageviews: number;
+  }
+
+  interface MapPin extends MapPoint {
+    button: HTMLButtonElement;
+    x: number;
+    y: number;
+  }
+
+  type LiveCity = Omit<MapPoint, "label"> & { city: string; region: string };
+
+  interface LiveStats {
+    cities?: LiveCity[];
+    byRegion?: Record<string, number>;
+    unassignedPageviews?: number;
+  }
+
+  const formatCount = new Intl.NumberFormat("en-US");
+  const viewLabel = (count: number) => formatCount.format(count) + (count === 1 ? " view" : " views");
+  const isCount = (value: unknown): value is number =>
+    typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+
+  const card = document.querySelector<HTMLElement>("[data-visitor-map]");
+  if (card) {
+    const api = card.dataset.api;
+    const isPublicSite = location.origin === card.dataset.siteOrigin;
+    if (isPublicSite && card.dataset.legacyTracker) {
+      const tracker = new Image();
+      tracker.fetchPriority = "low";
+      tracker.src = card.dataset.legacyTracker;
+    }
+
+    const recording = api && isPublicSite
+      ? fetch(api, {
+        method: "POST",
+        keepalive: true,
+        credentials: "omit",
+        signal: AbortSignal.timeout(6000)
+      }).catch(() => {})
+      : Promise.resolve();
+
+    async function loadMap(card: HTMLElement) {
+      const frame = card.querySelector<HTMLElement>("[data-map-frame]");
+      const world = card.querySelector<SVGSVGElement>("[data-world-map]");
+      const cities = card.querySelector<HTMLElement>("[data-city-layer]");
+      const tooltip = card.querySelector<HTMLElement>("[data-city-tooltip]");
+      const cityName = tooltip?.querySelector<HTMLElement>("[data-city-name]");
+      const cityViews = tooltip?.querySelector<HTMLElement>("[data-city-views]");
+      const totalViews = card.querySelector<HTMLElement>("[data-total-views]");
+      const status = card.querySelector<HTMLElement>("[data-map-status]");
+      const controls = card.querySelector<HTMLElement>("[data-map-controls]");
+      const zoomIn = controls?.querySelector<HTMLButtonElement>('[data-zoom="in"]');
+      const zoomOut = controls?.querySelector<HTMLButtonElement>('[data-zoom="out"]');
+      const mapUrl = card.dataset.map;
+      if (!frame || !world || !cities || !tooltip || !cityName || !cityViews || !totalViews ||
+          !status || !controls || !zoomIn || !zoomOut || !mapUrl) return;
+
+      const mapWidth = 960;
+      const mapHeight = 384;
+      const maxZoom = 8;
+      const pins: MapPin[] = [];
+      const byLabel = new Map<string, MapPin[]>();
+      let selected: MapPin | null = null;
+      let active: MapPin | null = null;
+      let zoom = 1;
+      let left = 0;
+      let top = 0;
+      let drag: { id: number; x: number; y: number } | null = null;
+
+      const clamp = (value: number, minimum: number, maximum: number) =>
+        Math.max(minimum, Math.min(maximum, value));
+
+      const positionTooltip = () => {
+        if (!active || active.button.hidden) {
+          tooltip.hidden = true;
+          return;
+        }
+
+        tooltip.hidden = false;
+        const bounds = frame.getBoundingClientRect();
+        const pin = active.button.getBoundingClientRect();
+        const margin = tooltip.offsetWidth / 2 + 6;
+        const x = clamp(pin.x + pin.width / 2 - bounds.left, margin, bounds.width - margin);
+        const y = pin.y - bounds.top;
+        tooltip.style.left = x + "px";
+        tooltip.style.top = (y > tooltip.offsetHeight + 8
+          ? y - tooltip.offsetHeight - 3
+          : y + pin.height + 3) + "px";
+      };
+
+      const activate = (pin: MapPin | null) => {
+        active?.button.removeAttribute("data-active");
+        active = pin;
+        if (pin) {
+          pin.button.setAttribute("data-active", "");
+          cityName.textContent = pin.label;
+          cityViews.textContent = viewLabel(pin.pageviews);
+        }
+        positionTooltip();
+      };
+
+      const updateView = () => {
+        const width = mapWidth / zoom;
+        const height = mapHeight / zoom;
+        left = clamp(left, 0, mapWidth - width);
+        top = clamp(top, 0, mapHeight - height);
+        world.setAttribute("viewBox", [left, top, width, height].join(" "));
+        frame.toggleAttribute("data-zoomed", zoom > 1);
+        zoomIn.disabled = zoom >= maxZoom;
+        zoomOut.disabled = zoom <= 1;
+
+        for (const pin of pins) {
+          const x = (pin.x - left) / width;
+          const y = (pin.y - top) / height;
+          pin.button.hidden = x < 0 || x > 1 || y < 0 || y > 1;
+          pin.button.style.left = x * 100 + "%";
+          pin.button.style.top = y * 100 + "%";
+        }
+        positionTooltip();
+      };
+
+      const updatePin = (pin: MapPin) => {
+        const weight = Math.min(Math.log2(pin.pageviews) / 6, 1);
+        pin.button.style.setProperty("--pin-size", (7 + weight * 11) + "px");
+        pin.button.style.setProperty("--pin-intensity", (weight * 100) + "%");
+        // Keep nearby small markers visible over larger ones.
+        pin.button.style.setProperty("--pin-layer", String(Math.round((1 - weight) * 100)));
+        pin.button.setAttribute("aria-label", pin.label + " · " + viewLabel(pin.pageviews));
+        if (pin === active) cityViews.textContent = viewLabel(pin.pageviews);
+      };
+
+      const addPoints = (points: MapPoint[]) => {
+        const group = document.createDocumentFragment();
+        for (const point of points) {
+          if (typeof point.label !== "string" || !point.label.trim() || !isCount(point.pageviews) || point.pageviews === 0 ||
+              !Number.isFinite(point.latitude) || Math.abs(point.latitude) > 90 ||
+              !Number.isFinite(point.longitude) || Math.abs(point.longitude) > 180) continue;
+
+          const key = point.label.trim().toLowerCase();
+          const matching = byLabel.get(key) ?? [];
+          const existing = matching.find(pin => Math.abs(pin.latitude - point.latitude) < 0.25 &&
+            Math.abs(pin.longitude - point.longitude) < 0.25);
+          if (existing) {
+            existing.pageviews += point.pageviews;
+            updatePin(existing);
+            continue;
+          }
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "city-pin";
+          const pin = {
+            ...point,
+            button,
+            // These match the projection and viewport used by visitor-world.json.
+            x: 20 + (point.longitude + 180) * 920 / 360,
+            y: 16 + (84 - point.latitude) * 2.5
+          };
+          updatePin(pin);
+          matching.push(pin);
+          byLabel.set(key, matching);
+          pins.push(pin);
+          group.append(button);
+          button.addEventListener("pointerenter", (event) => {
+            if (event.pointerType !== "touch") activate(pin);
+          });
+          button.addEventListener("pointerleave", () => activate(selected));
+          button.addEventListener("focus", () => activate(pin));
+          button.addEventListener("blur", () => activate(selected));
+          button.addEventListener("click", () => {
+            selected = selected === pin ? null : pin;
+            activate(selected);
+          });
+        }
+        cities.append(group);
+        updateView();
+      };
+
+      const changeZoom = (factor: number) => {
+        const centerX = active?.x ?? left + mapWidth / zoom / 2;
+        const centerY = active?.y ?? top + mapHeight / zoom / 2;
+        zoom = clamp(zoom * factor, 1, maxZoom);
+        left = centerX - mapWidth / zoom / 2;
+        top = centerY - mapHeight / zoom / 2;
+        updateView();
+      };
+
+      try {
+        const response = await fetch(mapUrl);
+        if (!response.ok) throw new Error("Map could not be loaded.");
+        const outlines = await response.json() as [string, string][];
+        const land = document.createDocumentFragment();
+        for (const [, geometry] of outlines) {
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", geometry);
+          land.append(path);
+        }
+        world.append(land);
+        addPoints(JSON.parse(card.dataset.points ?? "[]"));
+        status.hidden = true;
+        controls.hidden = false;
+      } catch {
+        status.textContent = "Map unavailable.";
+        return;
+      }
+
+      zoomIn.addEventListener("click", () => changeZoom(2));
+      zoomOut.addEventListener("click", () => changeZoom(0.5));
+      window.addEventListener("resize", positionTooltip);
+      frame.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          selected = null;
+          activate(null);
+        }
+      });
+
+      frame.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || !(event.target instanceof Element) || event.target.closest("button")) return;
+        selected = null;
+        activate(null);
+        if (zoom <= 1) return;
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        frame.setPointerCapture(event.pointerId);
+      });
+      frame.addEventListener("pointermove", (event) => {
+        if (drag?.id !== event.pointerId) return;
+        left -= (event.clientX - drag.x) * mapWidth / zoom / frame.clientWidth;
+        top -= (event.clientY - drag.y) * mapHeight / zoom / frame.clientHeight;
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        updateView();
+      });
+      frame.addEventListener("lostpointercapture", () => { drag = null; });
+
+      if (!api) return;
+      try {
+        await recording;
+        const response = await fetch(api, { credentials: "omit", signal: AbortSignal.timeout(6000) });
+        if (!response.ok) return;
+        const { cities: liveCities, byRegion, unassignedPageviews } = await response.json() as LiveStats;
+        const historicalViews = Number(card.dataset.historicalViews);
+        if (byRegion && isCount(unassignedPageviews) && isCount(historicalViews)) {
+          const regionCounts = Object.values(byRegion);
+          if (regionCounts.every(isCount)) {
+            const total = historicalViews + unassignedPageviews + regionCounts.reduce((sum, count) => sum + count, 0);
+            if (isCount(total)) totalViews.textContent = formatCount.format(total);
+          }
+        }
+        if (!Array.isArray(liveCities)) return;
+        const regions = new Intl.DisplayNames("en", { type: "region" });
+        addPoints(liveCities.filter(({ city, region }) =>
+          typeof city === "string" && /^[A-Z]{2}$/.test(region)
+        ).map(({ city, region, latitude, longitude, pageviews }) => ({
+          label: city + ", " + (regions.of(region) ?? region),
+          latitude,
+          longitude,
+          pageviews
+        })));
+      } catch {
+        // The imported city points stay available when the collector is offline.
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      void loadMap(card);
+    }, { rootMargin: "240px" });
+    observer.observe(card);
+  }
+</script>
+
+<style>
+  .footprints-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.2rem 1rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .footprints-heading h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .footprints-heading .view-count {
+    margin: 0;
+    color: var(--global-text-color-light);
+    font: 400 0.76rem/1.45 var(--label-font);
+    white-space: nowrap;
+  }
+
+  .view-count strong {
+    color: var(--global-theme-color);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visitor-map {
+    --water: #f2eade;
+    --land: #c9bca6;
+    --boundary: #e9ddca;
+    --pin-light: #b75940;
+    --pin-deep: #8e2e25;
+    --pin-border: #fff2df;
+    --tooltip-bg: #30251b;
+    --tooltip-accent: #f1c98b;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 2.5;
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, var(--global-divider-color));
+    border-radius: var(--card-radius);
+    background: var(--water);
+  }
+
+  :global(html[data-theme="dark"]) .visitor-map {
+    --water: #25211c;
+    --land: #54493a;
+    --boundary: #3f3528;
+    --pin-light: #da8566;
+    --pin-deep: #fdac77;
+    --pin-border: #39261b;
+    --tooltip-bg: #382b1d;
+  }
+
+  .visitor-map[data-zoomed] {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .visitor-map[data-zoomed]:active {
+    cursor: grabbing;
+  }
+
+  .visitor-map svg,
+  .city-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .visitor-map :global(path) {
+    fill: var(--land);
+    fill-rule: evenodd;
+    stroke: var(--boundary);
+    stroke-width: 0.56px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .city-layer {
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .city-layer :global(.city-pin) {
+    position: absolute;
+    z-index: var(--pin-layer);
+    display: grid;
+    place-items: center;
+    width: max(14px, var(--pin-size));
+    height: max(14px, var(--pin-size));
+    margin: 0;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .city-layer :global(.city-pin[hidden]) {
+    display: none;
+  }
+
+  .city-layer :global(.city-pin::before) {
+    width: var(--pin-size);
+    height: var(--pin-size);
+    border: 1px solid var(--pin-border);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--pin-deep) var(--pin-intensity), var(--pin-light));
+    content: "";
+  }
+
+  .city-layer :global(.city-pin[data-active]),
+  .city-layer :global(.city-pin:focus-visible) {
+    outline: 2px solid color-mix(in srgb, var(--global-theme-color) 66%, transparent);
+    outline-offset: -2px;
+    background: color-mix(in srgb, var(--pin-border) 55%, transparent);
+  }
+
+  .city-layer :global(.city-pin:focus-visible) {
+    z-index: 101;
+  }
+
+  @media (pointer: coarse) {
+    .city-layer :global(.city-pin) {
+      min-width: 20px;
+      min-height: 20px;
+    }
+  }
+
+  .city-layer :global(.city-pin[data-active]::before) {
+    transform: scale(1.12);
+  }
+
+  .city-tooltip {
+    position: absolute;
+    z-index: 3;
+    max-width: calc(100% - 12px);
+    padding: 0.28rem 0.55rem;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: var(--tooltip-bg);
+    color: #fff2df;
+    box-shadow: 0 3px 10px #21150924;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .city-tooltip:not([hidden]) {
+    display: grid;
+  }
+
+  .city-views {
+    color: var(--tooltip-accent);
+    font: 400 0.67rem/1.4 var(--label-font);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .map-controls:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    bottom: 0.45rem;
+    left: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    background: var(--global-card-bg-color);
+  }
+
+  .map-controls button {
+    width: 28px;
+    height: 27px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--global-text-color);
+    font: 700 1rem/1 var(--heading-font);
+    cursor: pointer;
+  }
+
+  .map-controls button + button {
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .map-controls button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .map-controls button:enabled:hover {
+    background: var(--global-bg-color);
+  }
+
+  .map-status:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--global-text-color-light);
+    font-size: 0.78rem;
+  }
+</style>

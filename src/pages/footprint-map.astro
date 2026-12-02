@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TravelMapStage from "../components/TravelMapStage.astro";
+import regions from "../data/travel-destinations.json";
+import "../styles/global.css";
+import "../styles/travel-footprint.css";
+
+const destinations = regions.flatMap(({ places }) => places).sort((a, b) => a.name.localeCompare(b.name, "en"));
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const designs = [
+  { id: "amber-atlas", name: "Amber Atlas", detail: "Warm amber fills with crisp outlines on a quiet world map." },
+  { id: "terrain-atlas", name: "Terrain Atlas", detail: "Natural land cover and shaded relief beneath copper highlights.", relief: true },
+  { id: "earth-globe", name: "Earth Globe", detail: "Drag the shaded-relief globe to explore its surface.", globe: true, relief: true },
+  { id: "carbon-globe", name: "Carbon Globe", detail: "An amber-lit globe with a charcoal finish.", globe: true },
+  { id: "nightfall", name: "Nightfall", detail: "Glowing gold outlines over a charcoal relief map.", relief: true },
+  { id: "regional-relief", name: "Regional Relief", detail: "Switch regions to see nearby destinations at a closer scale.", relief: true, regional: true },
+  { id: "twin-hemispheres", name: "Twin Hemispheres", detail: "Rotate either side to explore both hemispheres together.", globe: true, twin: true },
+  { id: "terrain-focus", name: "Terrain Focus", detail: "Explore one destination in relief with a world overview alongside it.", relief: true, focus: true }
+];
+---
+
+<BaseLayout title="Footprint Map · Fangyikang Wang">
+  <div
+    class="travel-review"
+    data-travel-review
+    data-geography={base + "/maps/travel-geography.json"}
+    data-relief-url={base + "/maps/travel-relief.webp"}
+  >
+    <header class="travel-header">
+      <a class="travel-back" href={base + "/#miscellaneous"}>← Academic homepage</a>
+      <div class="travel-title">
+        <h1>Footprint Map</h1>
+        <p class="travel-total"><strong>{destinations.length}</strong> places visited</p>
+      </div>
+      <nav class="travel-nav" aria-label="Map designs">
+        {designs.map(({ id, name }) => <a href={"#" + id}>{name}</a>)}
+      </nav>
+    </header>
+
+    <div class="travel-gallery">
+      {designs.map((design) => (
+        <section
+          id={design.id}
+          class:list={["travel-card", { "travel-wide": design.id === "amber-atlas" || design.id === "terrain-atlas" }]}
+          aria-labelledby={design.id + "-title"}
+          data-map-card={design.id}
+          data-globe={design.globe ? "" : undefined}
+          data-relief={design.relief ? "" : undefined}
+          data-regional={design.regional ? "" : undefined}
+          data-focus={design.focus ? "" : undefined}
+        >
+          <header class="travel-card-heading">
+            <h2 id={design.id + "-title"}>{design.name}</h2>
+            <p>{design.detail}</p>
+          </header>
+          <div class:list={["travel-scene", { "travel-twin": design.twin, "travel-focus": design.focus }]}>
+            <TravelMapStage label={design.twin ? "First hemisphere" : design.name} />
+            {design.twin && <TravelMapStage surface="opposite" label="Opposite hemisphere" />}
+            {design.focus && <TravelMapStage surface="overview" label="World overview" />}
+          </div>
+          {design.regional && (
+            <div class="travel-regions" role="group" aria-label="Map regions">
+              {regions.map(({ id, name }) => (
+                <button type="button" data-map-region={id} aria-pressed={String(id === "europe")}>{name}</button>
+              ))}
+            </div>
+          )}
+          <div class="travel-controls">
+            <label class="travel-choose">
+              <span>Destination</span>
+              <select data-map-select aria-label={design.name + " destination"}>
+                {!design.focus && <option value="">All destinations</option>}
+                {destinations.map(({ code, name }) => (
+                  <option value={code} selected={design.focus && code === "IT"}>{name}</option>
+                ))}
+              </select>
+            </label>
+            {design.globe && (
+              <div class="travel-rotate" role="group" aria-label="Rotate globe">
+                <button type="button" data-map-turn="-40" aria-label="Rotate left">←</button>
+                <button type="button" data-map-turn="40" aria-label="Rotate right">→</button>
+              </div>
+            )}
+          </div>
+          <p class="travel-error" data-map-error role="status" hidden>Map unavailable.</p>
+        </section>
+      ))}
+    </div>
+
+    <footer class="travel-footer">
+      <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Geography and shaded relief from Natural Earth</a>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountTravelMaps } from "../scripts/travel-maps.js";
+  const review = document.querySelector("[data-travel-review]");
+  if (review instanceof HTMLElement) mountTravelMaps(review);
+</script>

@@ -1,0 +1,330 @@
+---
+import projects from "../data/projects.json";
+
+const mediaPath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/projects/`;
+const formatCount = new Intl.NumberFormat("en-US");
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <h2 id="projects-title">Projects</h2>
+  <p>I am very proud to be a contributor to these generative model projects.</p>
+  <div class="project-grid">
+    {
+      projects.models.map((project) => {
+        const githubRepo = new URL(project.github).pathname.slice(1);
+        const huggingFaceModel = new URL(project.huggingFace).pathname.slice(1);
+        const titleId = githubRepo.split("/")[1].toLowerCase() + "-title";
+
+        return (
+          <article class="project-card" aria-labelledby={titleId}>
+            {project.trailer ? (
+              <>
+                <a
+                  class="project-media project-trailer"
+                  href={project.trailer.source}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-trailer
+                  aria-label={`Play the official ${project.name} trailer`}
+                >
+                  <img src={mediaPath + project.image} alt="" loading="lazy" />
+                  <span class="trailer-play">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    Watch trailer · {project.trailer.duration}
+                  </span>
+                </a>
+                <template>
+                  <video
+                    class="project-media"
+                    aria-label={`Official ${project.name} trailer`}
+                    src={mediaPath + project.trailer.file}
+                    poster={mediaPath + project.image}
+                    controls
+                    playsinline
+                    preload="none"
+                    tabindex="0"
+                  >
+                    <a href={project.trailer.source}>Watch the official trailer</a>
+                  </video>
+                </template>
+              </>
+            ) : (
+              <a class="project-media" href={project.showcase} target="_blank" rel="noreferrer">
+                <img src={mediaPath + project.image} alt={project.imageAlt} loading="lazy" />
+              </a>
+            )}
+            <div class="project-body">
+              <h3 id={titleId}>{project.name}</h3>
+              <p>{project.description}</p>
+              <div class="project-links">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-describedby={titleId}
+                  data-github-repo={githubRepo}
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub <strong><span data-count>{formatCount.format(project.stars)}</span> stars</strong>
+                </a>
+                <a
+                  href={project.huggingFace}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-describedby={titleId}
+                  data-huggingface-model={huggingFaceModel}
+                >
+                  <img src={mediaPath + "hugging-face.svg"} alt="" width="16" height="15" />
+                  Hugging Face <strong><span data-count>{formatCount.format(project.likes)}</span> likes</strong>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<script>
+  const formatCount = new Intl.NumberFormat("en-US");
+  const githubBadges = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("#projects [data-github-repo]")
+  );
+  const huggingFaceBadges = document.querySelectorAll<HTMLAnchorElement>(
+    "#projects [data-huggingface-model]"
+  );
+
+  async function fetchCounts<T>(url: URL): Promise<T | undefined> {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(7000) });
+      if (response.ok) return await response.json();
+    } catch {
+      // The page already renders a fallback for each count.
+    }
+  }
+
+  function updateCount(badge: HTMLAnchorElement, count: number | undefined) {
+    const label = badge.querySelector("[data-count]");
+    if (label && typeof count === "number" && Number.isSafeInteger(count) && count >= 0) {
+      label.textContent = formatCount.format(count);
+    }
+  }
+
+  async function refreshGitHubStars() {
+    const url = new URL("https://api.github.com/search/repositories");
+    url.searchParams.set("q", githubBadges.map((badge) => `repo:${badge.dataset.githubRepo}`).join(" "));
+    url.searchParams.set("per_page", String(githubBadges.length));
+    const result = await fetchCounts<{ items: { full_name: string; stargazers_count: number }[] }>(url);
+    if (!Array.isArray(result?.items)) return;
+
+    for (const badge of githubBadges) {
+      const repo = result.items.find(({ full_name }) => full_name === badge.dataset.githubRepo);
+      updateCount(badge, repo?.stargazers_count);
+    }
+  }
+
+  async function refreshHuggingFaceLikes(badge: HTMLAnchorElement) {
+    const url = new URL(`https://huggingface.co/api/models/${badge.dataset.huggingfaceModel}`);
+    url.searchParams.set("expand[]", "likes");
+    const model = await fetchCounts<{ likes: number }>(url);
+    updateCount(badge, model?.likes);
+  }
+
+  let refreshTimer: number | undefined;
+  function refreshProjectCounts() {
+    if (document.hidden || refreshTimer !== undefined) return;
+    void refreshGitHubStars();
+    for (const badge of huggingFaceBadges) void refreshHuggingFaceLikes(badge);
+    refreshTimer = window.setTimeout(() => {
+      refreshTimer = undefined;
+      refreshProjectCounts();
+    }, 5 * 60 * 1000);
+  }
+
+  refreshProjectCounts();
+  document.addEventListener("visibilitychange", refreshProjectCounts);
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("#projects [data-trailer]")) {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const template = link.nextElementSibling;
+      if (!(template instanceof HTMLTemplateElement)) return;
+      const trailer = template.content.querySelector("video");
+      if (!trailer) return;
+
+      event.preventDefault();
+      const video = document.importNode(trailer, true);
+      video.addEventListener("error", () => {
+        const hadFocus = document.activeElement === video;
+        video.replaceWith(link);
+        if (hadFocus) link.focus({ preventScroll: true });
+      }, { once: true });
+      template.remove();
+      link.replaceWith(video);
+      video.focus({ preventScroll: true });
+      void video.play().catch(() => {});
+    });
+  }
+</script>
+
+<style>
+  #projects {
+    scroll-margin-top: 4.5rem;
+  }
+
+  #projects > p {
+    color: var(--global-text-color-light);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 0.94rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--card-radius);
+    background: var(--global-card-bg-color);
+    transition: border-color 170ms ease, box-shadow 170ms ease;
+  }
+
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--global-theme-color) 42%, var(--global-divider-color));
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+  }
+
+  .project-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--global-bg-color);
+    object-fit: cover;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .project-media:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: -3px;
+  }
+
+  .project-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-trailer {
+    position: relative;
+  }
+
+  .trailer-play {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #ffffff50;
+    border-radius: 7px;
+    background: #111827e8;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .project-trailer:hover .trailer-play,
+  .project-trailer:focus-visible .trailer-play {
+    background: #fff;
+    color: #111827;
+  }
+
+  .project-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem 1.05rem 1.08rem;
+  }
+
+  .project-body h3 {
+    margin: 0 0 0.2rem;
+    font: 800 1.08rem/1.35 var(--heading-font);
+    letter-spacing: -0.018em;
+  }
+
+  .project-body p {
+    color: var(--global-text-color-light);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+  }
+
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    min-height: 34px;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--card-radius);
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+    font-size: 0.76rem;
+    text-decoration: none;
+  }
+
+  .project-links a:hover,
+  .project-links a:focus-visible {
+    border-color: var(--global-theme-color);
+    color: var(--global-hover-color);
+  }
+
+  .project-links i {
+    font-size: 1rem;
+  }
+
+  .project-links strong {
+    margin-left: 0.06rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 640px) {
+    #projects {
+      scroll-margin-top: 1.25rem;
+    }
+
+    .project-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-body {
+      padding-inline: 0.85rem;
+    }
+
+    .project-links {
+      gap: 0.35rem;
+    }
+
+    .project-links a {
+      padding-inline: 0.35rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card {
+      transition: none;
+    }
+  }
+</style>

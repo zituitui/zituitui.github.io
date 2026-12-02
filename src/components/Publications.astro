@@ -1,22 +1,186 @@
 ---
-const { papers = [] } = Astro.props;
-const highlightSelf = (authors) =>
-  authors.replaceAll("Fangyikang Wang", "<u>Fangyikang Wang</u>");
+interface Paper {
+  title: string;
+  authors: string;
+  venue: string;
+  year: number;
+  figure: string;
+  figureAlt: string;
+  paperUrl: string;
+  codeUrl?: string;
+  projectUrl?: string;
+}
+
+interface Props {
+  papers: Paper[];
+  authorName: string;
+}
+
+const { papers, authorName } = Astro.props;
+const figuresPath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/publications/`;
 ---
 
-<section id="publications" class="section publications">
-  <h2>📚Publications</h2>
-  <ol class="pub-list">
+<section id="publications" class="section" aria-labelledby="publications-title">
+  <h2 id="publications-title">Publications</h2>
+  <ul class="pub-list" role="list">
     {
-      papers.map((paper) => (
-        <li class="pub-item">
-          <div class="pub-title">{paper.title}</div>
-          <div class="pub-authors" set:html={highlightSelf(paper.authors)} />
-          <div class="pub-venue">
-            <em>{paper.venue}</em>, {paper.year}
-          </div>
-        </li>
-      ))
+      papers.map((paper) => {
+        const figureUrl = figuresPath + paper.figure;
+        const authors = paper.authors.split(", ");
+        const links = [
+          { label: "Paper", url: paper.paperUrl, icon: "fa-solid fa-file-lines" },
+          { label: "Code", url: paper.codeUrl, icon: "fa-brands fa-github" },
+          { label: "Project page", url: paper.projectUrl, icon: "fa-solid fa-arrow-up-right-from-square" },
+        ];
+
+        return (
+          <li class="pub-item">
+            <a
+              class="pub-figure"
+              href={figureUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open figure for ${paper.title}: ${paper.figureAlt}`}
+            >
+              <img src={figureUrl} alt={paper.figureAlt} width="720" height="450" loading="lazy" decoding="async" />
+            </a>
+            <div class="pub-body">
+              <p class="pub-venue">{paper.venue} · {paper.year}</p>
+              <h3 class="pub-title">{paper.title}</h3>
+              <p class="pub-authors">
+                {authors.map((author, index) => (
+                  <>
+                    {index > 0 && ", "}
+                    {author === authorName ? <strong>{author}</strong> : author}
+                  </>
+                ))}
+              </p>
+              <div class="pub-links">
+                {links.filter((link) => link.url).map(({ label, url, icon }) => (
+                  <a href={url} target="_blank" rel="noreferrer" aria-label={`${label} for ${paper.title}`}>
+                    <i class={icon} aria-hidden="true"></i>{label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </li>
+        );
+      })
     }
-  </ol>
+  </ul>
 </section>
+
+<style>
+  #publications {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .pub-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: minmax(8rem, 17%) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.9rem, 2.5vw, 1.45rem);
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .pub-item:last-child {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .pub-figure {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 8 / 5;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--card-radius);
+    background: #fff;
+    cursor: zoom-in;
+  }
+
+  .pub-figure:hover,
+  .pub-figure:focus-visible {
+    border-color: var(--global-theme-color);
+  }
+
+  .pub-figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pub-body .pub-venue {
+    margin: 0 0 0.25rem;
+    color: var(--global-theme-color);
+    font: 500 0.75rem/1.4 "IBM Plex Mono", monospace;
+  }
+
+  .pub-title {
+    margin: 0;
+    font: 800 clamp(1rem, 2vw, 1.12rem)/1.35 var(--heading-font);
+    letter-spacing: -0.018em;
+  }
+
+  .pub-body .pub-authors {
+    margin: 0.35rem 0 0;
+    color: var(--global-text-color-light);
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+
+  .pub-authors strong {
+    color: var(--global-text-color);
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+  }
+
+  .pub-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 29px;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--card-radius);
+    background: var(--global-card-bg-color);
+    color: var(--global-text-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .pub-links a:hover,
+  .pub-links a:focus-visible {
+    border-color: var(--global-theme-color);
+    color: var(--global-hover-color);
+  }
+
+  @media (max-width: 860px) {
+    #publications {
+      scroll-margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .pub-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.7rem;
+    }
+
+    .pub-links a {
+      min-height: 34px;
+    }
+  }
+</style>

@@ -2,17 +2,18 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import WorkExperience from "../components/WorkExperience.astro";
 import Education from "../components/Education.astro";
 import Honors from "../components/Honors.astro";
-import Internships from "../components/Internships.astro";
 import Publications from "../components/Publications.astro";
 import AcademicServices from "../components/AcademicServices.astro";
 import Miscellaneous from "../components/Miscellaneous.astro";
-import VisitorCounter from "../components/VisitorCounter.astro";
+import VisitorFootprints from "../components/VisitorFootprints.astro";
 import profile from "../data/profile.json";
+import workExperience from "../data/work-experience.json";
 import education from "../data/education.json";
 import honors from "../data/honors.json";
-import internships from "../data/internships.json";
 import publications from "../data/publications.json";
 import academicServices from "../data/academic-services.json";
 import miscellaneous from "../data/miscellaneous.json";
@@ -32,11 +33,38 @@ import "../styles/global.css";
     photo={profile.photo}
     summary={profile.summary}
   />
-  <Education items={education} />
-  <Honors items={honors} />
-  <Internships items={internships} />
-  <Publications papers={publications} />
+  <Projects />
+  <div class="academic-records">
+    <WorkExperience items={workExperience} />
+    <Education items={education} />
+    <Honors items={honors} />
+  </div>
+  <Publications papers={publications} authorName={profile.name} />
   <AcademicServices items={academicServices} />
   <Miscellaneous items={miscellaneous} />
-  <VisitorCounter />
+  <VisitorFootprints />
 </BaseLayout>
+
+<script>
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (entry.boundingClientRect.top >= 0) {
+          entry.target.animate(
+            [
+              { opacity: 0.84, transform: "translateY(3px)" },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration: 180, easing: "cubic-bezier(0.22, 0.8, 0.32, 1)" }
+          );
+        }
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.14 });
+
+    for (const item of document.querySelectorAll(".hero-copy, .project-card, .pub-item")) {
+      observer.observe(item);
+    }
+  }
+</script>
