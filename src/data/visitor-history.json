@@ -1,14 +1,14 @@
 {
   "source": "https://mapmyvisitors.com/web/1c2q0",
   "since": "2026-02-21",
-  "snapshotAt": "2026-12-02T08:28:51Z",
-  "pageviews": 538,
+  "snapshotAt": "2026-12-02T17:37:38Z",
+  "pageviews": 547,
   "unassignedPageviews": 109,
   "byRegion": {
     "AE": 3,
     "AR": 1,
     "AT": 1,
-    "AU": 96,
+    "AU": 104,
     "BD": 1,
     "CA": 3,
     "CH": 1,
@@ -33,7 +33,7 @@
     "RU": 26,
     "SG": 23,
     "TW": 4,
-    "US": 199,
+    "US": 200,
     "UY": 1,
     "VN": 1
   },
@@ -392,7 +392,7 @@
       "label": "Australia",
       "latitude": -33.49,
       "longitude": 143.21,
-      "pageviews": 91
+      "pageviews": 99
     },
     {
       "label": "Austria",
@@ -482,7 +482,7 @@
       "label": "United States",
       "latitude": 37.75,
       "longitude": -97.82,
-      "pageviews": 114
+      "pageviews": 115
     }
   ]
 }

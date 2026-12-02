@@ -17,8 +17,7 @@ def extract(pattern, html):
     return match[1]
 
 
-def location_points(html):
-    source = json.loads(extract(r"var addressPoints = (\[[^;]+\]);", html))
+def location_points(source):
     cities = []
     countries = []
     for latitude, longitude, label, pageviews, _ in source:
@@ -50,29 +49,29 @@ def main():
         encoding="utf-8",
     )
 
-    # The geographic report and the dashboard header can refresh at different times.
-    total = int(extract(
-        r'<strong data-count="(\d+)">[\d,]+</strong>\s+total visits for:\s*'
-        r'<div[^>]*>\s*<input[^>]*\bid="dp3"',
-        html,
-    ))
     started = extract(r'class="text-nowrap pvTT">Since ([A-Za-z]{3} \d+(?:st|nd|rd|th) \d{4})</span>', html)
     since = datetime.strptime(re.sub(r"(?<=\d)(st|nd|rd|th) ", " ", started), "%b %d %Y").date()
-    refreshed = extract(r'class="last-update">([^<]+) UTC</span>', html)
-    snapshot_at = datetime.strptime(refreshed, "%b %d, %Y %H:%M:%S").replace(tzinfo=timezone.utc)
+    # The source's time label omits AM/PM. Record the import time instead.
+    snapshot_at = datetime.now(timezone.utc).replace(microsecond=0)
     heatmap = json.loads(extract(r'var gdpData = (\{[^;]+\});', html))
     if not heatmap or any(type(count) is not int or count < 0 for count in heatmap.values()):
         raise ValueError("Source returned invalid geographic counts.")
+    locations = json.loads(extract(r"var addressPoints = (\[[^;]+\]);", html))
+    if any(type(point[3]) is not int or point[3] < 0 for point in locations):
+        raise ValueError("Source returned invalid location counts.")
+
+    # The rendered header can lag behind these two geographic payloads.
+    total = sum(heatmap.values())
     by_region = {code: count for code, count in heatmap.items() if re.fullmatch(r"[A-Z]{2}", code) and count}
     unassigned = total - sum(by_region.values())
-    if not by_region or total != sum(heatmap.values()) or snapshot_at.date() < since:
+    if not by_region or total != sum(point[3] for point in locations) or snapshot_at.date() < since:
         raise ValueError("The source counts or dates disagree; the existing snapshot was kept.")
     if DESTINATION.exists():
         previous = json.loads(DESTINATION.read_text(encoding="utf-8"))
         if total < previous["pageviews"] or snapshot_at.isoformat().replace("+00:00", "Z") < previous["snapshotAt"]:
             raise ValueError("The source returned an older snapshot; the existing snapshot was kept.")
 
-    cities, country_points = location_points(html)
+    cities, country_points = location_points(locations)
     snapshot = {
         "source": SOURCE,
         "since": since.isoformat(),
