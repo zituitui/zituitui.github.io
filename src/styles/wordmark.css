@@ -1,0 +1,105 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-name.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20, U+46, U+57, U+61, U+67, U+69, U+6B, U+6E, U+79;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-name-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20, U+46, U+57, U+61, U+67, U+69, U+6B, U+6E, U+79;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  min-height: 32px;
+  color: var(--global-text-color);
+  font: 700 1.05rem/1.25 var(--heading-font);
+  letter-spacing: -.045em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark[href]:hover {
+  color: var(--global-theme-color);
+}
+
+.wordmark-initials {
+  display: none;
+}
+
+.wordmark[data-wordmark="monogram"] .wordmark-initials {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding-right: .1em;
+  border: 1px solid color-mix(in srgb, var(--global-theme-color) 64%, transparent);
+  border-radius: 3px 8px 3px 8px;
+  background: color-mix(in srgb, var(--global-theme-color) 10%, transparent);
+  color: var(--global-theme-color);
+  font: 700 .8rem/1 var(--heading-font);
+  letter-spacing: -.12em;
+}
+
+.wordmark[data-wordmark="monogram"] .wordmark-surname,
+.wordmark[data-wordmark="editorial"] .wordmark-surname {
+  color: var(--global-theme-color);
+}
+
+.wordmark[data-wordmark="editorial"],
+.wordmark[data-wordmark="signature"] {
+  font: 400 1.75rem/1.05 "Instrument Serif", Georgia, serif;
+  letter-spacing: 0;
+}
+
+.wordmark[data-wordmark="editorial"] .wordmark-surname {
+  font-style: italic;
+}
+
+.wordmark[data-wordmark="signature"] {
+  padding-bottom: .12rem;
+  font-style: italic;
+}
+
+.wordmark[data-wordmark="signature"] .wordmark-name {
+  padding-right: .22em;
+  padding-bottom: .09em;
+  background: linear-gradient(90deg, transparent 8%, var(--global-theme-color) 52%, transparent)
+    left bottom / 100% 1px no-repeat;
+}
+
+.wordmark[data-wordmark="nameplate"] {
+  padding-left: .6rem;
+  border-left: 2px solid var(--global-theme-color);
+  font: 500 .77rem/1.2 var(--label-font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.wordmark[data-wordmark="stacked"] {
+  padding-left: .57rem;
+  border-left: 1px solid var(--global-theme-color);
+}
+
+.wordmark[data-wordmark="stacked"] .wordmark-name {
+  display: grid;
+  gap: .1rem;
+  font-size: .99rem;
+  line-height: 1;
+}
+
+.wordmark[data-wordmark="stacked"] .wordmark-surname {
+  color: var(--global-theme-color);
+  font: 500 .64rem/1 var(--label-font);
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}

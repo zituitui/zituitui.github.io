@@ -69,17 +69,6 @@ body {
   padding: 0.55rem 0;
 }
 
-.brand {
-  color: var(--global-text-color);
-  font: 700 1.05rem/1.5 var(--heading-font);
-  letter-spacing: -0.035em;
-  text-decoration: none;
-}
-
-.brand:hover {
-  color: var(--global-theme-color);
-}
-
 .header-actions,
 .header-actions nav,
 .social-links {

@@ -1,0 +1,22 @@
+---
+import "../styles/wordmark.css";
+
+interface Props {
+  name: string;
+  variant: string;
+  href?: string;
+}
+
+const { name, variant, href } = Astro.props;
+const [givenName, ...surnameParts] = name.split(" ");
+const surname = surnameParts.join(" ");
+const initials = givenName[0] + (surname[0] ?? "");
+const Element = href ? "a" : "span";
+---
+
+<Element class="wordmark" data-wordmark={variant} data-header-wordmark={href ? "" : undefined} href={href} aria-label={href ? name : undefined}>
+  <span class="wordmark-initials" aria-hidden="true">{initials}</span>
+  <span class="wordmark-name">
+    <span>{givenName}</span>{" "}<span class="wordmark-surname">{surname}</span>
+  </span>
+</Element>

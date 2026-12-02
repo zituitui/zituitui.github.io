@@ -3,7 +3,7 @@ const { title = "Academic Homepage" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,7 +24,7 @@ const { title = "Academic Homepage" } = Astro.props;
     <script is:inline>
       (() => {
         const key = "site-theme";
-        let theme = "light";
+        let theme = "dark";
         try {
           const stored = localStorage.getItem(key);
           if (stored === "light" || stored === "dark") {

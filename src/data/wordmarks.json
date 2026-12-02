@@ -1,0 +1,7 @@
+[
+  { "id": "monogram", "name": "FW Monogram", "description": "Amber initials beside the full name." },
+  { "id": "editorial", "name": "Editorial Serif", "description": "Upright serif with an italic surname." },
+  { "id": "signature", "name": "Amber Signature", "description": "A flowing italic wordmark with a fine underline." },
+  { "id": "nameplate", "name": "Nameplate", "description": "Spaced capitals with a slim amber rule." },
+  { "id": "stacked", "name": "Stacked Mark", "description": "A two-line wordmark with an amber accent." }
+]

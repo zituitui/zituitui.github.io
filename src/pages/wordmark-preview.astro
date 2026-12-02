@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Wordmark from "../components/Wordmark.astro";
+import profile from "../data/profile.json";
+import options from "../data/wordmarks.json";
+import "../styles/global.css";
+
+const home = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Header wordmarks · Fangyikang Wang">
+  <div class="wordmark-preview">
+    <a href={home}>← Academic homepage</a>
+    <div class="preview-heading">
+      <h1>Header wordmarks</h1>
+      <button class="preview-button" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true">
+        Toggle theme
+      </button>
+    </div>
+    <div class="preview-grid">
+      {options.map(({ id, name, description }) => (
+        <section class="preview-option" aria-labelledby={id}>
+          <h2 id={id}>{name}</h2>
+          <div class="preview-header">
+            <Wordmark name={profile.name} variant={id} />
+            <span class="preview-nav" aria-hidden="true">Projects</span>
+          </div>
+          <p>{description}</p>
+          <a class="preview-button" href={home + "?wordmark=" + id} aria-label={`Preview ${name} on homepage`}>
+            Preview on homepage ↗
+          </a>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .wordmark-preview { padding-top: clamp(1.15rem, 4vw, 2.5rem); }
+  .preview-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .6rem 1rem;
+    margin: 1.1rem 0;
+  }
+  .preview-heading h1 {
+    margin: 0;
+    font: 700 clamp(2.15rem, 5vw, 3.9rem)/1.05 var(--heading-font);
+    letter-spacing: -.055em;
+  }
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: .8rem;
+  }
+  .preview-option {
+    display: grid;
+    align-items: start;
+    gap: .75rem;
+    padding: 1rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--card-radius);
+    background: var(--global-card-bg-color);
+  }
+  .preview-option :is(h2, p) { margin: 0; }
+  .preview-option h2 { font: 700 1.15rem/1.2 var(--heading-font); }
+  .preview-option p { color: var(--global-text-color-light); }
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: 66px;
+    padding: .48rem .63rem;
+    border: 1px solid var(--global-divider-color);
+    border-bottom-color: color-mix(in srgb, var(--global-theme-color) 52%, var(--global-divider-color));
+    background: var(--global-bg-color);
+  }
+  .preview-nav {
+    color: var(--global-text-color-light);
+    font: 500 .65rem/1.35 var(--label-font);
+  }
+  .preview-button {
+    justify-self: start;
+    padding: .3rem .55rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: var(--card-radius);
+    background: var(--global-card-bg-color);
+    color: var(--global-theme-color);
+    font: 500 .73rem/1.35 var(--label-font);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .preview-button:hover { border-color: var(--global-theme-color); }
+</style>

@@ -1,5 +1,9 @@
 ---
+import Wordmark from "./Wordmark.astro";
+import wordmarks from "../data/wordmarks.json";
+
 const { name, scholar, github, email, linkedin } = Astro.props;
+const wordmarkIds = wordmarks.map(({ id }) => id);
 const socialLinks = [
   { href: scholar, label: "Google Scholar", iconClass: "ai ai-google-scholar-square" },
   { href: github, label: "GitHub", iconClass: "fa-brands fa-github" },
@@ -10,7 +14,7 @@ const socialLinks = [
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="#about">{name}</a>
+    <Wordmark name={name} variant="stacked" href="#about" />
     <div class="header-actions">
       <nav aria-label="Page sections">
         <a class="section-link" href="#projects">Projects</a>
@@ -36,8 +40,8 @@ const socialLinks = [
           id="theme-toggle"
           class="theme-toggle"
           type="button"
-          aria-label="Switch to dark mode"
-          aria-pressed="false"
+          aria-label="Switch to light mode"
+          aria-pressed="true"
           title="Toggle light/dark mode"
         >
           <i class="fa-solid fa-moon moon-icon" aria-hidden="true"></i>
@@ -47,3 +51,11 @@ const socialLinks = [
     </div>
   </div>
 </header>
+
+<script define:vars={{ wordmarkIds }}>
+  const variant = new URLSearchParams(location.search).get("wordmark");
+  const wordmark = document.querySelector("[data-header-wordmark]");
+  if (wordmark && wordmarkIds.includes(variant)) {
+    wordmark.dataset.wordmark = variant;
+  }
+</script>
